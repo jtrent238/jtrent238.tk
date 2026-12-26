@@ -1,0 +1,239 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101923"><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Browse SteamPortable releases, downloadable assets, and version history."><meta name="author" content="SteamPortable community project">
+<meta property="og:type" content="website"><meta property="og:title" content="SteamPortable Downloads — Releases and version history">
+<meta property="og:description" content="Browse SteamPortable releases, downloadable assets, and version history."><meta property="og:url" content="https://github.com/jtrent238/SteamPortable">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="SteamPortable Downloads — Releases and version history"><meta name="twitter:description" content="Browse SteamPortable releases, downloadable assets, and version history.">
+<title>SteamPortable Downloads — Releases and version history</title><style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b121a;
+      --panel: #111e2a;
+      --panel-2: #162737;
+      --line: rgba(170, 205, 230, .13);
+      --text: #eef6fc;
+      --muted: #9db0c0;
+      --blue: #66c0f4;
+      --blue-2: #1a9fff;
+      --mint: #8de5cf;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 78% 5%, rgba(26,159,255,.17), transparent 34rem),
+        radial-gradient(ellipse at 5% 35%, rgba(102,192,244,.08), transparent 30rem),
+        var(--bg);
+      font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .nav { height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:-.04em; font-size:1.2rem; }
+    .brand-mark { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(145deg,#7bd4ff,#1675c9); box-shadow:0 8px 28px #168bd544; }
+    .brand-mark svg { width:24px; height:24px; }
+    .nav-links { display:flex; gap:28px; color:var(--muted); font-size:.92rem; }
+    .nav-links a:hover { color:var(--text); }
+    .nav-actions { display:flex; gap:10px; align-items:center; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:9px; padding:12px 18px; font-weight:750; font-size:.93rem; border:1px solid transparent; transition:.2s ease; cursor:pointer; }
+    .button:hover { transform:translateY(-2px); }
+    .primary { color:#061522; background:linear-gradient(135deg,#8bdcff,#42a9e9); box-shadow:0 10px 30px #168bd533; }
+    .secondary { color:var(--text); background:#ffffff09; border-color:var(--line); }
+    .secondary:hover { background:#ffffff12; border-color:#66c0f455; }
+    .hero { padding:82px 0 90px; display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:48px; }
+    .eyebrow { display:inline-flex; gap:9px; align-items:center; padding:7px 11px; border:1px solid #66c0f433; border-radius:999px; color:#a9dcf8; background:#66c0f40d; font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 12px var(--mint); }
+    h1 { margin:22px 0 18px; max-width:700px; font-size:clamp(3rem,6.7vw,5.6rem); line-height:.99; letter-spacing:-.075em; }
+    h1 span { color:var(--blue); }
+    .lead { color:var(--muted); font-size:1.13rem; max-width:570px; margin:0 0 28px; }
+    .hero-buttons { display:flex; flex-wrap:wrap; gap:12px; }
+    .fineprint { color:#74899a; font-size:.82rem; margin-top:16px; }
+    .visual { min-height:380px; position:relative; display:grid; place-items:center; }
+    .orb { position:absolute; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#8bdcff55,transparent 62%); filter:blur(8px); }
+    .app-card { position:relative; width:min(100%,420px); border:1px solid #b9e5ff30; border-radius:20px; padding:18px; background:linear-gradient(145deg,#1c3448ee,#101b27ee); box-shadow:0 35px 100px #0009, inset 0 1px #ffffff18; transform:rotate(-3deg); }
+    .app-top { display:flex; justify-content:space-between; align-items:center; color:#b4c8d7; font-size:.78rem; }
+    .window-dots { display:flex; gap:5px; } .window-dots i { width:7px;height:7px;border-radius:50%;background:#7794a8; }
+    .app-art { margin:20px 0 16px; height:190px; border-radius:13px; display:grid; place-items:center; overflow:hidden; position:relative; background:linear-gradient(135deg,#174b70,#142c43 55%,#0d1925); }
+    .app-art:before,.app-art:after { content:""; position:absolute; border:1px solid #9bdcff25; border-radius:50%; width:260px;height:260px; }
+    .app-art:after { width:190px;height:190px; }
+    .steam-logo { width:104px;height:104px; z-index:1; filter:drop-shadow(0 10px 24px #0008); }
+    .app-lines { display:grid; gap:9px; }
+    .line { height:8px; border-radius:9px; background:#ffffff14; } .line.short { width:48%; }
+    .status { display:flex; justify-content:space-between; margin-top:17px; color:#9fb5c5; font-size:.75rem; }
+    .status b { color:var(--mint); font-weight:650; }
+    .float-tag { position:absolute; right:-4px; bottom:40px; padding:12px 16px; border-radius:12px; background:#142b3b; border:1px solid #8bdcff38; box-shadow:0 15px 35px #0007; color:#dff4ff; font-size:.85rem; transform:rotate(3deg); }
+    section { padding:76px 0; }
+    .section-head { max-width:650px; margin-bottom:32px; }
+    .kicker { color:var(--blue); text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; font-weight:800; }
+    h2 { font-size:clamp(2rem,4vw,3rem); letter-spacing:-.055em; line-height:1.1; margin:10px 0 13px; }
+    .section-head p { color:var(--muted); margin:0; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { padding:24px; border:1px solid var(--line); border-radius:15px; background:linear-gradient(145deg,#152636aa,#101b26aa); }
+    .card-icon { width:43px;height:43px; display:grid;place-items:center;border-radius:12px;background:#66c0f416;color:var(--blue);margin-bottom:18px; }
+    .card-icon svg { width:22px;height:22px; }
+    .card h3 { margin:0 0 8px; font-size:1.08rem; }
+    .card p { margin:0;color:var(--muted);font-size:.92rem; }
+    .steps { display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step; }
+    .step { padding:24px;border-radius:15px;background:#111e2a;border:1px solid var(--line);counter-increment:step; }
+    .step:before { content:"0" counter(step); display:block;color:var(--blue);font-weight:850;font-size:.8rem;letter-spacing:.12em;margin-bottom:17px; }
+    .step h3 { margin:0 0 8px; } .step p { color:var(--muted);margin:0;font-size:.92rem; }
+    code { color:#bfe9ff;background:#07111a;padding:2px 6px;border-radius:5px; }
+    .cta { padding:36px; display:flex; align-items:center;justify-content:space-between;gap:24px;border:1px solid #66c0f433;border-radius:20px;background:linear-gradient(110deg,#15334a,#122536 70%,#13202d); }
+    .cta h2 { margin:0 0 8px;font-size:2rem; } .cta p { margin:0;color:var(--muted); }
+    .cta-buttons { display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0; }
+    footer { border-top:1px solid var(--line);padding:28px 0;color:#8297a8;font-size:.84rem; }
+    .footer-inner { display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap; }
+    .footer-links { display:flex;gap:20px; } .footer-links a:hover { color:var(--blue); }
+    .note { color:#7f94a5;font-size:.82rem;margin-top:20px; }
+    .release-panel { display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch; }
+    .release-main { padding:28px;border:1px solid #66c0f433;border-radius:16px;background:linear-gradient(135deg,#16364d,#122333); }
+    .release-main h3 { margin:12px 0 5px;font-size:1.65rem;letter-spacing:-.04em; }
+    .release-main p { color:var(--muted);margin:0 0 20px; }
+    .release-meta { display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px; }
+    .pill { padding:5px 10px;border-radius:999px;background:#07152180;border:1px solid var(--line);font-size:.78rem;color:#c4d9e8; }
+    .stats { display:grid;grid-template-columns:repeat(2,1fr);gap:12px; }
+    .stat { padding:22px;border:1px solid var(--line);border-radius:14px;background:#111e2a; }
+    .stat strong { display:block;font-size:1.8rem;letter-spacing:-.05em; }
+    .stat span { color:var(--muted);font-size:.83rem; }
+    .api-status { margin-top:14px;color:#8197a8;font-size:.78rem; }
+
+    .download-layout { display:grid;grid-template-columns:1fr 1fr;gap:18px; }
+    .download-box,.history-box,.faq-item { border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#152636aa,#101b26aa); }
+    .download-box,.history-box { padding:24px; }
+    .download-box h3,.history-box h3 { margin:0 0 7px; }
+    .muted { color:var(--muted); }
+    .asset-list,.history-list { display:grid;gap:10px;margin-top:18px; }
+    .asset-row,.history-row { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:10px;background:#07131d66; }
+    .asset-name { min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:.9rem; }
+    .asset-meta { color:var(--muted);font-size:.78rem; }
+    .small-link { color:var(--blue);font-size:.85rem;font-weight:750;white-space:nowrap; }
+    .history-row strong { display:block; }
+    .history-row span { display:block;color:var(--muted);font-size:.8rem; }
+    .loading { color:var(--muted);font-size:.9rem;padding:10px 0; }
+    .faq-list { display:grid;gap:10px; }
+    .faq-item { padding:0 18px; }
+    .faq-item summary { cursor:pointer;list-style:none;padding:18px 26px 18px 0;font-weight:750;position:relative; }
+    .faq-item summary::-webkit-details-marker { display:none; }
+    .faq-item summary:after { content:"+";position:absolute;right:0;color:var(--blue);font-size:1.25rem;top:12px; }
+    .faq-item[open] summary:after { content:"−"; }
+    .faq-item p { color:var(--muted);margin:0 0 18px;font-size:.93rem; }
+    .status-line { margin-top:12px;color:var(--muted);font-size:.82rem; }
+
+    .gallery-grid { display:grid;grid-template-columns:1.15fr .85fr;gap:16px; }
+    .preview-card { overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#152636,#0d1822); }
+    .preview-top { height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line);color:#9db4c5;font-size:.72rem;letter-spacing:.08em;font-weight:800; }
+    .preview-window { padding:18px;min-height:230px;background:radial-gradient(ellipse at 50% 0%,#1c5c85aa,transparent 65%); }
+    .preview-brand { display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.04em; }
+    .preview-brand .mini-mark { width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#8bdcff,#1675c9);color:#062033; }
+    .preview-nav { display:flex;gap:12px;margin:20px 0;color:#8fa9bb;font-size:.72rem; }
+    .preview-tile { height:110px;border-radius:11px;background:linear-gradient(120deg,#1e5479,#13283b);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden; }
+    .preview-tile:before,.preview-tile:after { content:"";position:absolute;border:1px solid #c3eaff30;border-radius:50%;width:160px;height:160px; }
+    .preview-tile:after { width:110px;height:110px; }
+    .preview-tile b { z-index:1;font-size:1.5rem;letter-spacing:-.05em;color:#e6f7ff; }
+    .preview-meta { display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:#91a9bb;font-size:.73rem; }
+    .preview-side { display:grid;gap:16px; }
+    .mini-preview { padding:18px;min-height:150px; }
+    .mini-preview h3 { margin:0 0 12px;font-size:1rem; }
+    .mini-row { display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.78rem;color:#b5c9d8; }
+    .mini-row span:last-child { color:var(--mint); }
+    .preview-caption { color:var(--muted);font-size:.8rem;margin-top:12px; }
+    .changelog-box { border:1px solid var(--line);border-radius:15px;background:#111e2a;padding:22px; }
+    .changelog-list { display:grid;gap:12px;margin-top:16px; }
+    .change-item { border-left:2px solid #66c0f477;padding:3px 0 5px 15px; }
+    .change-item strong { display:block; }
+    .change-item span { color:var(--muted);font-size:.8rem; }
+    .change-item p { color:#bdcbd6;font-size:.88rem;margin:5px 0 0; }
+    .tiny-note { color:#7f94a5;font-size:.78rem;margin-top:12px; }
+    @media(max-width:850px){.gallery-grid{grid-template-columns:1fr}}
+
+    @media(max-width:850px){.download-layout{grid-template-columns:1fr}}
+
+    @media(max-width:850px) { .release-panel{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:850px) { .hero{grid-template-columns:1fr;padding-top:55px;gap:12px}.visual{min-height:340px}.cards,.steps{grid-template-columns:1fr 1fr}.cta{align-items:flex-start;flex-direction:column} }
+    @media(max-width:580px) { .wrap{width:min(var(--max),calc(100% - 32px))}.nav{height:68px}.nav-links{display:none}.nav-actions .secondary{display:none}.hero{padding:55px 0 50px}h1{font-size:3.45rem}.visual{min-height:300px}.app-card{width:94%}.app-art{height:150px}.cards,.steps{grid-template-columns:1fr}section{padding:55px 0}.cta{padding:25px}.footer-inner{flex-direction:column} }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  
+    .menu-toggle{display:none;background:#ffffff09;border:1px solid var(--line);border-radius:9px;padding:9px;cursor:pointer}
+    .menu-toggle span{display:block;width:20px;height:2px;background:var(--text);margin:4px 0;border-radius:2px}
+    .nav-links a[aria-current="page"]{color:var(--blue)}
+    .page-hero{padding:66px 0 32px}
+    .page-hero h1{font-size:clamp(2.6rem,5vw,4.5rem);margin:12px 0}
+    .page-hero p{max-width:680px;color:var(--muted);font-size:1.08rem}
+    .support-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .support-card{padding:24px;border:1px solid var(--line);border-radius:15px;background:#111e2a}
+    .support-card h3{margin:0 0 8px}.support-card p{color:var(--muted);margin:0 0 15px}
+    .support-card a{color:var(--blue);font-weight:750}
+    .api-hidden{display:none!important}
+    @media(max-width:850px){.nav{position:relative}.menu-toggle{display:block;margin-left:auto}.nav-actions{display:none}.nav-links{display:none;position:absolute;z-index:20;top:62px;left:0;right:0;padding:12px;background:#101d29;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 45px #0008;flex-direction:column;gap:0}.nav-links.open{display:flex}.nav-links a{padding:11px 12px}.nav-links a[aria-current="page"]{background:#66c0f411;border-radius:7px}}
+    @media(max-width:580px){.page-hero{padding:44px 0 20px}.support-grid{grid-template-columns:1fr}}
+</style></head><body><header class="wrap nav">
+  <a class="brand" href="index.html" aria-label="SteamPortable home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14.5 5.2a4.3 4.3 0 1 1-3.8 6.3l-3.4 1.7a2.5 2.5 0 1 1-.9 2.1l4-2a4.3 4.3 0 0 1 4.1-8.1Z" stroke="#082238" stroke-width="2.2" stroke-linecap="round"/><circle cx="14.5" cy="9.5" r="1.5" fill="#082238"/></svg></span>
+    SteamPortable
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+    <a href="index.html" data-page="home">Home</a>
+    <a href="about.html" data-page="about">About</a>
+    <a href="downloads.html" data-page="downloads">Downloads</a>
+    <a href="support.html" data-page="support">Support</a>
+  </nav>
+  <div class="nav-actions"><a class="button secondary" href="https://github.com/jtrent238/SteamPortable" target="_blank" rel="noreferrer">GitHub ↗</a><a class="button primary" href="https://github.com/jtrent238/SteamPortable/releases/latest">Latest release ↓</a></div>
+</header><main><div class="wrap page-hero"><div class="kicker">Downloads</div><h1>Find your release.</h1><p>Browse the latest published release, its attached files, and recent version history. Downloads are delivered directly by GitHub.</p></div><section id="downloads">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Downloads & versions</div>
+          <h2>Choose a release asset.</h2>
+          <p>Release files are loaded directly from GitHub. Check each filename and the release notes before downloading.</p>
+        </div>
+        <div class="download-layout">
+          <div class="download-box">
+            <div class="eyebrow"><span class="dot"></span> Latest release assets</div>
+            <h3 id="assets-release-title">Loading release…</h3>
+            <p class="muted" id="assets-release-description">Checking GitHub for available files.</p>
+            <div class="asset-list" id="asset-list"><div class="loading">Loading downloadable files…</div></div>
+            <div class="status-line" id="assets-status" aria-live="polite"></div>
+          </div>
+          <div class="history-box">
+            <div class="kicker">Release archive</div>
+            <h3>Version history</h3>
+            <p class="muted">Recent published releases from the repository.</p>
+            <div class="history-list" id="history-list"><div class="loading">Loading release history…</div></div>
+            <div class="status-line"><a class="small-link" href="https://github.com/jtrent238/SteamPortable/releases" target="_blank" rel="noreferrer">Browse all releases ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </section><section id="changelog">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">What's changed</div>
+          <h2>Release changelog.</h2>
+          <p>Recent published GitHub releases, loaded directly from the project. Open a release to read its full notes.</p>
+        </div>
+        <div class="changelog-box">
+          <div class="eyebrow"><span class="dot"></span> Live from GitHub</div>
+          <div class="changelog-list" id="changelog-list"><div class="loading">Loading recent release notes…</div></div>
+          <p class="tiny-note">If release notes are empty or unavailable, check the repository's release page.</p>
+          <a class="small-link" href="https://github.com/jtrent238/SteamPortable/releases" target="_blank" rel="noreferrer">Full release history ↗</a>
+        </div>
+      </div>
+    </section><section id="getting-started">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Getting started</div>
+          <h2>Explore the project in three steps.</h2>
+          <p>These steps get you to the repository contents. Review the included documentation before running executable files.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><h3>Get a release</h3><p>Open the latest release above and choose an asset whose filename matches the package you want.</p></article>
+          <article class="step"><h3>Extract the package</h3><p>Unpack the downloaded archive to a folder you control. Keep the application folder structure intact.</p></article>
+          <article class="step"><h3>Read & launch</h3><p>Review the included help file and project notes first. Then launch the provided portable launcher from the extracted folder.</p></article>
+        </div>
+        <p class="note">Note: This site describes the repository and does not distribute a separately verified installer. Check GitHub for the latest project files and instructions.</p>
+      </div>
+    </section></main><div class="api-hidden" aria-hidden="true"><span id="stars-count"></span><span id="forks-count"></span><span id="watchers-count"></span><span id="release-version"></span><span id="release-tag"></span><a id="release-link"></a><span id="release-date"></span></div><footer><div class="wrap footer-inner">
+  <span>© <span id="year"></span> SteamPortable community project. Not affiliated with Valve.</span>
+  <div class="footer-links"><a href="about.html">About</a><a href="downloads.html">Downloads</a><a href="support.html">Support</a><a href="https://github.com/jtrent238/SteamPortable/issues">Report an issue ↗</a></div>
+</div></footer><script src="site.js" defer></script></body></html>

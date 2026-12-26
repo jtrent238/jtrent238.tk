@@ -1,12 +1,11 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101923">
-  <meta name="description" content="SteamPortable — a portable version of Steam. Explore the project, download the source, and get started.">
-  <title>SteamPortable — Steam, wherever you go</title>
-  <style>
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101923"><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Explore SteamPortable, a community project described as a portable version of Steam."><meta name="author" content="SteamPortable community project">
+<meta property="og:type" content="website"><meta property="og:title" content="SteamPortable — A portable version of Steam">
+<meta property="og:description" content="Explore SteamPortable, a community project described as a portable version of Steam."><meta property="og:url" content="https://github.com/jtrent238/SteamPortable">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="SteamPortable — A portable version of Steam"><meta name="twitter:description" content="Explore SteamPortable, a community project described as a portable version of Steam.">
+<title>SteamPortable — A portable version of Steam</title><style>
     :root {
       color-scheme: dark;
       --bg: #0b121a;
@@ -88,36 +87,107 @@
     .footer-inner { display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap; }
     .footer-links { display:flex;gap:20px; } .footer-links a:hover { color:var(--blue); }
     .note { color:#7f94a5;font-size:.82rem;margin-top:20px; }
+    .release-panel { display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch; }
+    .release-main { padding:28px;border:1px solid #66c0f433;border-radius:16px;background:linear-gradient(135deg,#16364d,#122333); }
+    .release-main h3 { margin:12px 0 5px;font-size:1.65rem;letter-spacing:-.04em; }
+    .release-main p { color:var(--muted);margin:0 0 20px; }
+    .release-meta { display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px; }
+    .pill { padding:5px 10px;border-radius:999px;background:#07152180;border:1px solid var(--line);font-size:.78rem;color:#c4d9e8; }
+    .stats { display:grid;grid-template-columns:repeat(2,1fr);gap:12px; }
+    .stat { padding:22px;border:1px solid var(--line);border-radius:14px;background:#111e2a; }
+    .stat strong { display:block;font-size:1.8rem;letter-spacing:-.05em; }
+    .stat span { color:var(--muted);font-size:.83rem; }
+    .api-status { margin-top:14px;color:#8197a8;font-size:.78rem; }
+
+    .download-layout { display:grid;grid-template-columns:1fr 1fr;gap:18px; }
+    .download-box,.history-box,.faq-item { border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#152636aa,#101b26aa); }
+    .download-box,.history-box { padding:24px; }
+    .download-box h3,.history-box h3 { margin:0 0 7px; }
+    .muted { color:var(--muted); }
+    .asset-list,.history-list { display:grid;gap:10px;margin-top:18px; }
+    .asset-row,.history-row { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:10px;background:#07131d66; }
+    .asset-name { min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:.9rem; }
+    .asset-meta { color:var(--muted);font-size:.78rem; }
+    .small-link { color:var(--blue);font-size:.85rem;font-weight:750;white-space:nowrap; }
+    .history-row strong { display:block; }
+    .history-row span { display:block;color:var(--muted);font-size:.8rem; }
+    .loading { color:var(--muted);font-size:.9rem;padding:10px 0; }
+    .faq-list { display:grid;gap:10px; }
+    .faq-item { padding:0 18px; }
+    .faq-item summary { cursor:pointer;list-style:none;padding:18px 26px 18px 0;font-weight:750;position:relative; }
+    .faq-item summary::-webkit-details-marker { display:none; }
+    .faq-item summary:after { content:"+";position:absolute;right:0;color:var(--blue);font-size:1.25rem;top:12px; }
+    .faq-item[open] summary:after { content:"−"; }
+    .faq-item p { color:var(--muted);margin:0 0 18px;font-size:.93rem; }
+    .status-line { margin-top:12px;color:var(--muted);font-size:.82rem; }
+
+    .gallery-grid { display:grid;grid-template-columns:1.15fr .85fr;gap:16px; }
+    .preview-card { overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#152636,#0d1822); }
+    .preview-top { height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line);color:#9db4c5;font-size:.72rem;letter-spacing:.08em;font-weight:800; }
+    .preview-window { padding:18px;min-height:230px;background:radial-gradient(ellipse at 50% 0%,#1c5c85aa,transparent 65%); }
+    .preview-brand { display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.04em; }
+    .preview-brand .mini-mark { width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#8bdcff,#1675c9);color:#062033; }
+    .preview-nav { display:flex;gap:12px;margin:20px 0;color:#8fa9bb;font-size:.72rem; }
+    .preview-tile { height:110px;border-radius:11px;background:linear-gradient(120deg,#1e5479,#13283b);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden; }
+    .preview-tile:before,.preview-tile:after { content:"";position:absolute;border:1px solid #c3eaff30;border-radius:50%;width:160px;height:160px; }
+    .preview-tile:after { width:110px;height:110px; }
+    .preview-tile b { z-index:1;font-size:1.5rem;letter-spacing:-.05em;color:#e6f7ff; }
+    .preview-meta { display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:#91a9bb;font-size:.73rem; }
+    .preview-side { display:grid;gap:16px; }
+    .mini-preview { padding:18px;min-height:150px; }
+    .mini-preview h3 { margin:0 0 12px;font-size:1rem; }
+    .mini-row { display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.78rem;color:#b5c9d8; }
+    .mini-row span:last-child { color:var(--mint); }
+    .preview-caption { color:var(--muted);font-size:.8rem;margin-top:12px; }
+    .changelog-box { border:1px solid var(--line);border-radius:15px;background:#111e2a;padding:22px; }
+    .changelog-list { display:grid;gap:12px;margin-top:16px; }
+    .change-item { border-left:2px solid #66c0f477;padding:3px 0 5px 15px; }
+    .change-item strong { display:block; }
+    .change-item span { color:var(--muted);font-size:.8rem; }
+    .change-item p { color:#bdcbd6;font-size:.88rem;margin:5px 0 0; }
+    .tiny-note { color:#7f94a5;font-size:.78rem;margin-top:12px; }
+    @media(max-width:850px){.gallery-grid{grid-template-columns:1fr}}
+
+    @media(max-width:850px){.download-layout{grid-template-columns:1fr}}
+
+    @media(max-width:850px) { .release-panel{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)} }
     @media(max-width:850px) { .hero{grid-template-columns:1fr;padding-top:55px;gap:12px}.visual{min-height:340px}.cards,.steps{grid-template-columns:1fr 1fr}.cta{align-items:flex-start;flex-direction:column} }
     @media(max-width:580px) { .wrap{width:min(var(--max),calc(100% - 32px))}.nav{height:68px}.nav-links{display:none}.nav-actions .secondary{display:none}.hero{padding:55px 0 50px}h1{font-size:3.45rem}.visual{min-height:300px}.app-card{width:94%}.app-art{height:150px}.cards,.steps{grid-template-columns:1fr}section{padding:55px 0}.cta{padding:25px}.footer-inner{flex-direction:column} }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-  </style>
-</head>
-<body>
-  <header class="wrap nav">
-    <a class="brand" href="#" aria-label="SteamPortable home">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 5.2a4.3 4.3 0 1 1-3.8 6.3l-3.4 1.7a2.5 2.5 0 1 1-.9 2.1l4-2a4.3 4.3 0 0 1 4.1-8.1Z" stroke="#082238" stroke-width="2.2" stroke-linecap="round"/><circle cx="14.5" cy="9.5" r="1.5" fill="#082238"/></svg>
-      </span>
-      SteamPortable
-    </a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#getting-started">Getting started</a><a href="#project">Project</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="button secondary" href="https://github.com/jtrent238/SteamPortable" target="_blank" rel="noreferrer">View source ↗</a>
-      <a class="button primary" href="https://github.com/jtrent238/SteamPortable/archive/refs/heads/master.zip">Download ZIP ↓</a>
-    </div>
-  </header>
-
-  <main>
-    <div class="wrap hero">
+  
+    .menu-toggle{display:none;background:#ffffff09;border:1px solid var(--line);border-radius:9px;padding:9px;cursor:pointer}
+    .menu-toggle span{display:block;width:20px;height:2px;background:var(--text);margin:4px 0;border-radius:2px}
+    .nav-links a[aria-current="page"]{color:var(--blue)}
+    .page-hero{padding:66px 0 32px}
+    .page-hero h1{font-size:clamp(2.6rem,5vw,4.5rem);margin:12px 0}
+    .page-hero p{max-width:680px;color:var(--muted);font-size:1.08rem}
+    .support-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .support-card{padding:24px;border:1px solid var(--line);border-radius:15px;background:#111e2a}
+    .support-card h3{margin:0 0 8px}.support-card p{color:var(--muted);margin:0 0 15px}
+    .support-card a{color:var(--blue);font-weight:750}
+    .api-hidden{display:none!important}
+    @media(max-width:850px){.nav{position:relative}.menu-toggle{display:block;margin-left:auto}.nav-actions{display:none}.nav-links{display:none;position:absolute;z-index:20;top:62px;left:0;right:0;padding:12px;background:#101d29;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 45px #0008;flex-direction:column;gap:0}.nav-links.open{display:flex}.nav-links a{padding:11px 12px}.nav-links a[aria-current="page"]{background:#66c0f411;border-radius:7px}}
+    @media(max-width:580px){.page-hero{padding:44px 0 20px}.support-grid{grid-template-columns:1fr}}
+</style></head><body><header class="wrap nav">
+  <a class="brand" href="index.html" aria-label="SteamPortable home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14.5 5.2a4.3 4.3 0 1 1-3.8 6.3l-3.4 1.7a2.5 2.5 0 1 1-.9 2.1l4-2a4.3 4.3 0 0 1 4.1-8.1Z" stroke="#082238" stroke-width="2.2" stroke-linecap="round"/><circle cx="14.5" cy="9.5" r="1.5" fill="#082238"/></svg></span>
+    SteamPortable
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+    <a href="index.html" data-page="home">Home</a>
+    <a href="about.html" data-page="about">About</a>
+    <a href="downloads.html" data-page="downloads">Downloads</a>
+    <a href="support.html" data-page="support">Support</a>
+  </nav>
+  <div class="nav-actions"><a class="button secondary" href="https://github.com/jtrent238/SteamPortable" target="_blank" rel="noreferrer">GitHub ↗</a><a class="button primary" href="https://github.com/jtrent238/SteamPortable/releases/latest">Latest release ↓</a></div>
+</header><main><div class="wrap hero">
       <div>
         <div class="eyebrow"><span class="dot"></span> An open-source project</div>
         <h1>Steam.<br><span>On your terms.</span></h1>
         <p class="lead">Meet SteamPortable: a portable version of Steam, built to bring the familiar Steam experience into a portable project.</p>
         <div class="hero-buttons">
-          <a class="button primary" href="https://github.com/jtrent238/SteamPortable/archive/refs/heads/master.zip">Get the project <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="https://github.com/jtrent238/SteamPortable/releases/latest">Download latest release <span aria-hidden="true">↓</span></a>
           <a class="button secondary" href="https://github.com/jtrent238/SteamPortable">Explore on GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <p class="fineprint">Source download · Windows executable included in the repository</p>
@@ -140,9 +210,7 @@
         </div>
         <div class="float-tag">✦ Your games. Your setup.</div>
       </div>
-    </div>
-
-    <section id="about">
+    </div><section id="about">
       <div class="wrap">
         <div class="section-head">
           <div class="kicker">The project</div>
@@ -164,25 +232,44 @@
           </article>
         </div>
       </div>
-    </section>
-
-    <section id="getting-started">
+    </section><section id="gallery">
       <div class="wrap">
         <div class="section-head">
-          <div class="kicker">Getting started</div>
-          <h2>Explore the project in three steps.</h2>
-          <p>These steps get you to the repository contents. Review the included documentation before running executable files.</p>
+          <div class="kicker">Project preview</div>
+          <h2>A closer look at the project.</h2>
+          <p>Illustrative artwork inspired by the project's dark, Steam-style identity. These are design previews, not screenshots of the actual application.</p>
         </div>
-        <div class="steps">
-          <article class="step"><h3>Download</h3><p>Use the Download ZIP link to get a copy of the repository, or clone it with Git.</p></article>
-          <article class="step"><h3>Extract & review</h3><p>Extract the archive and review <code>help.html</code> and the project folders.</p></article>
-          <article class="step"><h3>Run with care</h3><p>Review the source and files before launching <code>SteamPortable.exe</code>. Only run software you trust.</p></article>
+        <div class="gallery-grid">
+          <article>
+            <div class="preview-card">
+              <div class="preview-top"><span>STEAMPORTABLE</span><span>PROJECT PREVIEW</span></div>
+              <div class="preview-window">
+                <div class="preview-brand"><span class="mini-mark">S</span> SteamPortable</div>
+                <div class="preview-nav"><span>LIBRARY</span><span>COMMUNITY</span><span>ABOUT</span></div>
+                <div class="preview-tile"><b>PLAY YOUR WAY</b></div>
+                <div class="preview-meta"><span>Portable project concept</span><span>Illustration</span></div>
+              </div>
+            </div>
+            <p class="preview-caption">Concept artwork — not an actual application capture.</p>
+          </article>
+          <div class="preview-side">
+            <article class="preview-card mini-preview">
+              <h3>Project files</h3>
+              <div class="mini-row"><span>App/</span><span>Folder</span></div>
+              <div class="mini-row"><span>Other/</span><span>Folder</span></div>
+              <div class="mini-row"><span>SteamPortable.exe</span><span>Executable</span></div>
+              <div class="mini-row"><span>help.html</span><span>Documentation</span></div>
+            </article>
+            <article class="preview-card mini-preview">
+              <h3>Release information</h3>
+              <div class="mini-row"><span>Latest release</span><span id="gallery-version">Loading…</span></div>
+              <div class="mini-row"><span>Release assets</span><span>On GitHub</span></div>
+              <div class="mini-row"><span>Source code</span><span>Public</span></div>
+            </article>
+          </div>
         </div>
-        <p class="note">Note: This site describes the repository and does not distribute a separately verified installer. Check GitHub for the latest project files and instructions.</p>
       </div>
-    </section>
-
-    <section id="project">
+    </section><section id="project">
       <div class="wrap">
         <div class="cta">
           <div><div class="kicker">Take a closer look</div><h2>Explore SteamPortable.</h2><p>Read the source, check the project status, and follow updates on GitHub.</p></div>
@@ -192,15 +279,7 @@
           </div>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <span>© <span id="year"></span> SteamPortable project website.</span>
-      <div class="footer-links"><a href="https://github.com/jtrent238/SteamPortable">GitHub</a><a href="https://github.com/jtrent238/SteamPortable/issues">Issues</a><a href="#about">About</a></div>
-    </div>
-  </footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-</body>
-</html>
+    </section></main><div class="api-hidden" aria-hidden="true"><span id="stars-count"></span><span id="forks-count"></span><span id="watchers-count"></span><span id="release-version"></span><span id="release-tag"></span><a id="release-link"></a><span id="release-date"></span></div><footer><div class="wrap footer-inner">
+  <span>© <span id="year"></span> SteamPortable community project. Not affiliated with Valve.</span>
+  <div class="footer-links"><a href="about.html">About</a><a href="downloads.html">Downloads</a><a href="support.html">Support</a><a href="https://github.com/jtrent238/SteamPortable/issues">Report an issue ↗</a></div>
+</div></footer><script src="site.js" defer></script></body></html>
